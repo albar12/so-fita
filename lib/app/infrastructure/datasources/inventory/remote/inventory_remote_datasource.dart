@@ -1,0 +1,477 @@
+import 'dart:convert';
+
+import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
+
+import '/path.dart';
+
+class InventoryRemoteDatasource extends BaseDioService {
+  InventoryRemoteDatasource({super.timezoneParam});
+  Future<Either<BaseResponseFailure, StokDataModel>> getDataStokSn(
+    StokDataSnDto request,
+    String token,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var params = {
+      "serial_number": request.serialNumber,
+      "produk_id": request.produkId,
+      "jenis_sn": request.snType,
+      "qty": request.qty,
+    };
+    return await baseFunction<BaseResponseFailure, StokDataModel>(
+      fromJson: (data) {
+        return StokDataModel.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ['data'],
+      responseMethod: dio.get(
+        EndpointApi.stokData,
+        queryParameters: params,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.stokData,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, StokDataModel>> getDataStokNonSn(
+    StokDataNonSnDto request,
+    String token,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var params = {
+      "produk_id": request.produkId,
+      "jenis_sn": request.snType,
+      "qty": request.qty,
+      "kelengkapan": request.equipment,
+    };
+    return await baseFunction<BaseResponseFailure, StokDataModel>(
+      fromJson: (data) {
+        return StokDataModel.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ['data'],
+      responseMethod: dio.get(
+        EndpointApi.stokData,
+        queryParameters: params,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.stokData,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, TarikanRequestModel>> sendTarikan(
+    ReturRequestDto request,
+    List<MachineStokImagesModel> machineStokImages,
+    List<SerialNumberStokImagesModel> serialNumberStokImages,
+    String token,
+  ) async {
+    var headers = {"Content-Type": "multipart/form-data", "Authorization": "Bearer $token"};
+    FormData formData = FormData();
+    formData.fields.add(MapEntry('data', jsonEncode(request.toJson())));
+    List<MultipartFile> dataMachineStokImages = [];
+    for (var item in machineStokImages) {
+      dataMachineStokImages.add(
+        await MultipartFile.fromFile(item.file, filename: item.file.split('/').last),
+      );
+    }
+
+    for (var file in dataMachineStokImages) {
+      formData.files.add(MapEntry('machine_images', file));
+    }
+
+    List<MultipartFile> dataSerialNumberStokImages = [];
+    for (var item in serialNumberStokImages) {
+      dataSerialNumberStokImages.add(
+        await MultipartFile.fromFile(item.file, filename: item.file.split('/').last),
+      );
+    }
+
+    for (var file in dataSerialNumberStokImages) {
+      formData.files.add(MapEntry('serial_number_images', file));
+    }
+
+    MultipartFile signatureImage = MultipartFile.fromBytes(
+      request.signature,
+      filename: "signature.png",
+    );
+
+    formData.files.add(MapEntry('signature', signatureImage));
+
+    return await baseFunction<BaseResponseFailure, TarikanRequestModel>(
+      fromJson: (data) {
+        return TarikanRequestModel.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ['data'],
+      responseMethod: dio.post(
+        EndpointApi.sendTarikan,
+        data: formData,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.sendTarikan,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, Meta>> updateTarikan(
+    ReturRequestDto request,
+    List<MachineStokImagesModel> machineStokImages,
+    List<SerialNumberStokImagesModel> serialNumberStokImages,
+  ) async {
+    FormData formData = FormData();
+    formData.fields.add(MapEntry('data', jsonEncode(request.toJson())));
+    List<MultipartFile> dataMachineStokImages = [];
+    for (var item in machineStokImages) {
+      dataMachineStokImages.add(
+        await MultipartFile.fromFile(item.file, filename: item.file.split('/').last),
+      );
+    }
+
+    for (var file in dataMachineStokImages) {
+      formData.files.add(MapEntry('machine_images', file));
+    }
+
+    List<MultipartFile> dataSerialNumberStokImages = [];
+    for (var item in serialNumberStokImages) {
+      dataSerialNumberStokImages.add(
+        await MultipartFile.fromFile(item.file, filename: item.file.split('/').last),
+      );
+    }
+
+    for (var file in dataSerialNumberStokImages) {
+      formData.files.add(MapEntry('serial_number_images', file));
+    }
+
+    MultipartFile signatureImage = MultipartFile.fromBytes(
+      request.signature,
+      filename: "signature.png",
+    );
+
+    formData.files.add(MapEntry('signature', signatureImage));
+
+    return await baseFunction<BaseResponseFailure, Meta>(
+      fromJson: (data) {
+        return Meta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ['meta'],
+      responseMethod: dio.post(
+        EndpointApi.sendTarikan,
+        data: formData,
+        options: Options(headers: {"Content-Type": "multipart/form-data"}),
+      ),
+      uri: EndpointApi.sendTarikan,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, ReturRequestModel>> sendRetur(
+    ReturItemDto request,
+    String token,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    return await baseFunction<BaseResponseFailure, ReturRequestModel>(
+      fromJson: (data) {
+        return ReturRequestModel.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      responseMethod: dio.post(
+        EndpointApi.sendRetur,
+        data: request.toJson(),
+        options: Options(headers: headers),
+      ),
+      keyData: ['data'],
+      uri: EndpointApi.sendRetur,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, Meta>> transferBarang(
+    TransferRequestDto request,
+    String token,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    return await baseFunction<BaseResponseFailure, Meta>(
+      fromJson: (data) {
+        return Meta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      responseMethod: dio.post(
+        EndpointApi.transferBarang,
+        data: request.toJson(),
+        options: Options(headers: headers),
+      ),
+      keyData: ['meta'],
+      uri: EndpointApi.transferBarang,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, CheckApproveReturWithMeta>> checkApproveRetur(
+    List<int> request,
+    String token,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var data = {"id_returs": request};
+    return await baseFunction<BaseResponseFailure, CheckApproveReturWithMeta>(
+      fromJson: (data) {
+        return CheckApproveReturWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      responseMethod: dio.post(
+        EndpointApi.checkApproveRetur,
+        data: data,
+        options: Options(headers: headers),
+      ),
+      keyData: [],
+      uri: EndpointApi.checkApproveRetur,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, CheckApproveReturWithMeta>> checkApproveReturTarikan(
+    List<String> request,
+    String token,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var data = {"serial_numbers": request};
+    return await baseFunction<BaseResponseFailure, CheckApproveReturWithMeta>(
+      fromJson: (data) {
+        return CheckApproveReturWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      responseMethod: dio.post(
+        EndpointApi.checkApproveReturTarikan,
+        data: data,
+        options: Options(headers: headers),
+      ),
+      keyData: [],
+      uri: EndpointApi.checkApproveReturTarikan,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, CheckApproveTarikanWithMeta>> checkApproveTarikan(
+    List<int> request,
+    String token,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var data = {"id_tarikan": request};
+    return await baseFunction<BaseResponseFailure, CheckApproveTarikanWithMeta>(
+      fromJson: (data) {
+        return CheckApproveTarikanWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      responseMethod: dio.post(
+        EndpointApi.checkApproveTarikan,
+        data: data,
+        options: Options(headers: headers),
+      ),
+      keyData: [],
+      uri: EndpointApi.checkApproveTarikan,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, CheckApproveTransferWithMeta>> checkApproveTransfer(
+    List<int> request,
+    String token,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var data = {"id_transfer": request};
+    return await baseFunction<BaseResponseFailure, CheckApproveTransferWithMeta>(
+      fromJson: (data) {
+        return CheckApproveTransferWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      responseMethod: dio.post(
+        EndpointApi.checkApproveTransfer,
+        data: data,
+        options: Options(headers: headers),
+      ),
+      keyData: [],
+      uri: EndpointApi.checkApproveTransfer,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, StokDataWithMeta>> historyStok(
+    String token,
+    int spId,
+    int bankId,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+
+    var queryParameters = {"sp_id": spId, "bank_id": bankId};
+
+    return await baseFunction<BaseResponseFailure, StokDataWithMeta>(
+      fromJson: (data) {
+        return StokDataWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      responseMethod: dio.get(
+        EndpointApi.historyStok,
+        queryParameters: queryParameters,
+        options: Options(headers: headers),
+      ),
+      keyData: [],
+      uri: EndpointApi.historyStok,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, ReturWithMeta>> historyTarikan(String token, int spId) async {
+    var headers = {"Authorization": "Bearer $token"};
+
+    var queryParameters = {"sp_id": spId};
+
+    return await baseFunction<BaseResponseFailure, ReturWithMeta>(
+      fromJson: (data) {
+        return ReturWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      responseMethod: dio.get(
+        EndpointApi.historyTarikan,
+        queryParameters: queryParameters,
+        options: Options(headers: headers),
+      ),
+      keyData: [],
+      uri: EndpointApi.historyTarikan,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, ReturWithMeta>> historyTarikanApprove(
+    String token,
+    int spId,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+
+    var queryParameters = {"sp_id": spId};
+
+    return await baseFunction<BaseResponseFailure, ReturWithMeta>(
+      fromJson: (data) {
+        return ReturWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      responseMethod: dio.get(
+        EndpointApi.historyTarikanApprove,
+        queryParameters: queryParameters,
+        options: Options(headers: headers),
+      ),
+      keyData: [],
+      uri: EndpointApi.historyTarikanApprove,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, DataTerimaBarangModel>> dataTerimaBarang(String token) async {
+    var headers = {"Authorization": "Bearer $token"};
+    return await baseFunction<BaseResponseFailure, DataTerimaBarangModel>(
+      fromJson: (data) {
+        return DataTerimaBarangModel.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ['data'],
+      responseMethod: dio.get(EndpointApi.dataTerimaBarang, options: Options(headers: headers)),
+      uri: EndpointApi.dataTerimaBarang,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, BatchModelWithMeta>> batchsSO(
+    String token,
+    Meta metaSo,
+    String? search,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var queryParams = {"page": metaSo.page, "per_page": metaSo.perPage, "search": search};
+    return await baseFunction<BaseResponseFailure, BatchModelWithMeta>(
+      fromJson: (data) {
+        return BatchModelWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: [],
+      responseMethod: dio.get(
+        EndpointApi.batchsSO,
+        queryParameters: queryParams,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.batchsSO,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, BatchUserModel>> detailBatchSO(
+    String token,
+    int batchId,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var queryParams = {"batch_id": batchId};
+    return await baseFunction<BaseResponseFailure, BatchUserModel>(
+      fromJson: (data) {
+        return BatchUserModel.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ["data"],
+      responseMethod: dio.get(
+        EndpointApi.detailBatchSO,
+        queryParameters: queryParams,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.detailBatchSO,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, Meta>> submitSO(StokOpnameModel request, String token) async {
+    FormData formData = FormData();
+
+    formData.fields.add(MapEntry('data', jsonEncode(request.toJson())));
+
+    List<MultipartFile> images = [];
+    for (var item in request.imagePath ?? []) {
+      images.add(await MultipartFile.fromFile(item.file, filename: item.file.split('/').last));
+    }
+
+    for (var file in images) {
+      formData.files.add(MapEntry('image[]', file));
+    }
+
+    return await baseFunction<BaseResponseFailure, Meta>(
+      fromJson: (data) {
+        return Meta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ['meta'],
+      responseMethod: dio.post(
+        EndpointApi.submitSo,
+        data: formData,
+        options: Options(
+          headers: {"Content-Type": "multipart/form-data", "Authorization": "Bearer $token"},
+        ),
+      ),
+      uri: EndpointApi.submitSo,
+    );
+  }
+}
