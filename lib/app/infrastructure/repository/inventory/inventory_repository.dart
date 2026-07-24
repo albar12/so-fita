@@ -9,4 +9,24 @@ abstract class InventoryRepository {
     BatchUserModel batchUserModel,
   );
   Future<Either<BaseResponseFailure, Meta>> submitSo(StokOpnameModel request);
+  Future<Either<BaseResponseFailure, BarangMasukModelWithMeta>> barangMasuk(
+    Meta metaSo,
+    String? search,
+  );
+  Future<Either<BaseResponseFailure, DetailBarangMasukModel>> detailBarangMasuk(int barangMasukId);
+  Future<Either<BaseResponseFailure, SubmitBarangMasukModel>> submitBarangMasukInitial(
+    DetailBarangMasukModel detailBarangMasukModel,
+  );
+  Future<Either<BaseResponseFailure, KelengkapanProdukModelWithMeta>> kelengkapanProduk(
+    KelengkapanProdukDto dto,
+  );
+  Future<Either<BaseResponseFailure, Meta>> inputSnBarangmasuk(SubmitBarangMasukModel data);
+  Future<Either<BaseResponseFailure, LoadViewSnBarangMasukModelWithMeta>> loadViewSnBarangMasuk(
+    int barangMasukId,
+  );
+  Future<Either<BaseResponseFailure, LoadViewBarangMasukModelWithMeta>> loadViewBarangMasuk(
+    int barangMasukId,
+  );
+  Future<Either<BaseResponseFailure, Meta>> batalSnBarangMasuk(BatalSnBarangMasukDto dto);
+  Future<Either<BaseResponseFailure, Meta>> editQtyBarangMasuk(EditQtyBarangMasukDto dto);
 }

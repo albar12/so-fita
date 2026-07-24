@@ -95,7 +95,7 @@ class _AuthScreenState extends State<AuthScreen> with TickerProviderStateMixin {
       if (state.data.loginSuccess) {
         Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (context) => InventorySoScreen()),
+          MaterialPageRoute(builder: (context) => InventoryScreen()),
           (route) => false,
         );
       }

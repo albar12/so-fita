@@ -20,6 +20,13 @@ class InventoryStateData extends Equatable {
   final bool successGetDetailBatch;
   final bool enablePullUp;
   final bool successSubmitSo;
+  final bool successDetailBarangMasuk;
+  final bool kelengkapanShow;
+  final bool inputSnSuccess;
+  final bool viewSnShow;
+  final bool viewShow;
+  final bool batalSnSuccess;
+  final bool editQtySuccess;
   final String? snStatus;
   final String? alasan;
   final String? serialNumber;
@@ -40,6 +47,8 @@ class InventoryStateData extends Equatable {
   final BatchUserModel? batchUserModel;
   final ProductModel? productSO;
   final StokOpnameModel? stokOpnameModel;
+  final DetailBarangMasukModel? detailBarangMasukModel;
+  final SubmitBarangMasukModel? submitBarangMasukModel;
   final List<PeriferalStokModel>? dataPeriferalStok;
   final List<ReturTypeModel>? dataReturType;
   final List<ProductModel>? product;
@@ -58,6 +67,10 @@ class InventoryStateData extends Equatable {
   final List<VendorModel>? dataVendor;
   final List<BankModel>? dataBank;
   final List<BatchModel>? batchs;
+  final List<BarangMasukModel>? barangMasuks;
+  final List<KelengkapanProdukModel>? kelengkapanProduk;
+  final List<LoadViewSnBarangMasukModel>? loadViewSnBarangMasuk;
+  final List<LoadViewBarangMasukModel>? loadViewBarangMasuk;
   final String? latitude;
   final String? longitude;
 
@@ -81,6 +94,13 @@ class InventoryStateData extends Equatable {
     this.successGetDetailBatch = false,
     this.enablePullUp = true,
     this.successSubmitSo = false,
+    this.successDetailBarangMasuk = false,
+    this.kelengkapanShow = false,
+    this.inputSnSuccess = false,
+    this.viewSnShow = false,
+    this.viewShow = false,
+    this.batalSnSuccess = false,
+    this.editQtySuccess = false,
     this.snStatus,
     this.alasan,
     this.serialNumber,
@@ -101,6 +121,8 @@ class InventoryStateData extends Equatable {
     this.batchUserModel,
     this.productSO,
     this.stokOpnameModel,
+    this.detailBarangMasukModel,
+    this.submitBarangMasukModel,
     this.dataPeriferalStok,
     this.dataReturType,
     this.product,
@@ -119,6 +141,10 @@ class InventoryStateData extends Equatable {
     this.dataVendor,
     this.dataBank,
     this.batchs,
+    this.barangMasuks,
+    this.kelengkapanProduk,
+    this.loadViewSnBarangMasuk,
+    this.loadViewBarangMasuk,
     this.latitude,
     this.longitude,
   });
@@ -143,6 +169,13 @@ class InventoryStateData extends Equatable {
     successGetDetailBatch,
     enablePullUp,
     successSubmitSo,
+    successDetailBarangMasuk,
+    kelengkapanShow,
+    inputSnSuccess,
+    viewSnShow,
+    viewShow,
+    batalSnSuccess,
+    editQtySuccess,
     snStatus,
     alasan,
     serialNumber,
@@ -163,6 +196,8 @@ class InventoryStateData extends Equatable {
     batchUserModel,
     productSO,
     stokOpnameModel,
+    detailBarangMasukModel,
+    submitBarangMasukModel,
     dataPeriferalStok,
     dataReturType,
     product,
@@ -181,6 +216,10 @@ class InventoryStateData extends Equatable {
     dataVendor,
     dataBank,
     batchs,
+    barangMasuks,
+    kelengkapanProduk,
+    loadViewSnBarangMasuk,
+    loadViewBarangMasuk,
     latitude,
     longitude,
   ];
@@ -205,6 +244,13 @@ class InventoryStateData extends Equatable {
     bool? successGetDetailBatch,
     bool? enablePullUp,
     bool? successSubmitSo,
+    bool? successDetailBarangMasuk,
+    bool? kelengkapanShow,
+    bool? inputSnSuccess,
+    bool? viewSnShow,
+    bool? viewShow,
+    bool? batalSnSuccess,
+    bool? editQtySuccess,
     String? snStatus,
     String? alasan,
     String? serialNumber,
@@ -225,6 +271,8 @@ class InventoryStateData extends Equatable {
     BatchUserModel? batchUserModel,
     ProductModel? productSO,
     StokOpnameModel? stokOpnameModel,
+    DetailBarangMasukModel? detailBarangMasukModel,
+    SubmitBarangMasukModel? submitBarangMasukModel,
     List<PeriferalStokModel>? dataPeriferalStok,
     List<ReturTypeModel>? dataReturType,
     List<ProductModel>? product,
@@ -243,6 +291,10 @@ class InventoryStateData extends Equatable {
     List<VendorModel>? dataVendor,
     List<BankModel>? dataBank,
     List<BatchModel>? batchs,
+    List<BarangMasukModel>? barangMasuks,
+    List<KelengkapanProdukModel>? kelengkapanProduk,
+    List<LoadViewSnBarangMasukModel>? loadViewSnBarangMasuk,
+    List<LoadViewBarangMasukModel>? loadViewBarangMasuk,
     String? latitude,
     String? longitude,
   }) {
@@ -265,6 +317,13 @@ class InventoryStateData extends Equatable {
       successGetDetailBatch: successGetDetailBatch ?? this.successGetDetailBatch,
       enablePullUp: enablePullUp ?? this.enablePullUp,
       successSubmitSo: successSubmitSo ?? this.successSubmitSo,
+      successDetailBarangMasuk: successDetailBarangMasuk ?? this.successDetailBarangMasuk,
+      kelengkapanShow: kelengkapanShow ?? this.kelengkapanShow,
+      inputSnSuccess: inputSnSuccess ?? this.inputSnSuccess,
+      viewSnShow: viewSnShow ?? this.viewSnShow,
+      viewShow: viewShow ?? this.viewShow,
+      batalSnSuccess: batalSnSuccess ?? this.batalSnSuccess,
+      editQtySuccess: editQtySuccess ?? this.editQtySuccess,
       snStatus: snStatus ?? this.snStatus,
       getMachineImages: getMachineImages ?? this.getMachineImages,
       alasan: alasan ?? this.alasan,
@@ -286,6 +345,8 @@ class InventoryStateData extends Equatable {
       batchUserModel: batchUserModel ?? this.batchUserModel,
       productSO: productSO ?? this.productSO,
       stokOpnameModel: stokOpnameModel ?? this.stokOpnameModel,
+      detailBarangMasukModel: detailBarangMasukModel ?? this.detailBarangMasukModel,
+      submitBarangMasukModel: submitBarangMasukModel ?? this.submitBarangMasukModel,
       dataPeriferalStok: dataPeriferalStok ?? this.dataPeriferalStok,
       dataReturType: dataReturType ?? this.dataReturType,
       product: product ?? this.product,
@@ -304,6 +365,10 @@ class InventoryStateData extends Equatable {
       dataVendor: dataVendor ?? this.dataVendor,
       dataBank: dataBank ?? this.dataBank,
       batchs: batchs ?? this.batchs,
+      barangMasuks: barangMasuks ?? this.barangMasuks,
+      kelengkapanProduk: kelengkapanProduk ?? this.kelengkapanProduk,
+      loadViewSnBarangMasuk: loadViewSnBarangMasuk ?? this.loadViewSnBarangMasuk,
+      loadViewBarangMasuk: loadViewBarangMasuk ?? this.loadViewBarangMasuk,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
     );
@@ -359,4 +424,8 @@ final class InventoryBatchProcess extends InventoryState {
 
 final class InventorySoUpdate extends InventoryState {
   const InventorySoUpdate(super.data);
+}
+
+final class InventoryDetailProcess extends InventoryState {
+  const InventoryDetailProcess(super.data);
 }

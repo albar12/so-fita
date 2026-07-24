@@ -13,6 +13,7 @@ class ScanCardStokComponent extends StatefulWidget {
     this.cardScanned,
     required this.result,
     required this.validator,
+    this.onSaved,
     this.color,
   });
 
@@ -21,6 +22,7 @@ class ScanCardStokComponent extends StatefulWidget {
   final TextEditingController? paramController;
   final String? cardScanned;
   final ValueChanged<String> result;
+  final ValueChanged<String>? onSaved;
   final String? Function(String?)? validator;
   final Color? color;
 
@@ -158,6 +160,14 @@ class _ScanCardStokComponentState extends State<ScanCardStokComponent> {
                     field.didChange(value); // important for validator!
                     widget.result(value);
                   },
+                  onFieldSubmitted: (value) {
+                    print("ini jalan engga");
+                    print(widget.onSaved != null);
+
+                    if (widget.onSaved != null) {
+                      widget.onSaved!(value);
+                    }
+                  },
                 ),
                 if (field.hasError)
                   Padding(
@@ -205,8 +215,8 @@ class _ScanCardStokComponentState extends State<ScanCardStokComponent> {
                   final resultScan = await Navigator.pushAndRemoveUntil(
                     context,
                     PageRouteBuilder(
-                      pageBuilder:
-                          (context, animation, secondaryAnimation) => QrScanner(isBarcode: false),
+                      pageBuilder: (context, animation, secondaryAnimation) =>
+                          QrScanner(isBarcode: false),
                       transitionsBuilder: (context, animation, secondaryAnimation, child) {
                         const begin = Offset(0.0, 1.0);
                         const end = Offset.zero;
@@ -238,8 +248,8 @@ class _ScanCardStokComponentState extends State<ScanCardStokComponent> {
                   final resultScan = await Navigator.pushAndRemoveUntil(
                     context,
                     PageRouteBuilder(
-                      pageBuilder:
-                          (context, animation, secondaryAnimation) => QrScanner(isBarcode: true),
+                      pageBuilder: (context, animation, secondaryAnimation) =>
+                          QrScanner(isBarcode: true),
                       transitionsBuilder: (context, animation, secondaryAnimation, child) {
                         const begin = Offset(0.0, 1.0);
                         const end = Offset.zero;

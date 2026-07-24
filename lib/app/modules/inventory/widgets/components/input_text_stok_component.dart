@@ -16,6 +16,7 @@ class InputTextStokComponent extends StatefulWidget {
     required this.controller,
     required this.validator,
     this.color,
+    this.readOnly,
   });
 
   final String title;
@@ -28,6 +29,7 @@ class InputTextStokComponent extends StatefulWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
   final Color? color;
+  final bool? readOnly;
 
   @override
   State<InputTextStokComponent> createState() => _InputTextStokComponentState();
@@ -97,6 +99,7 @@ class _InputTextStokComponentState extends State<InputTextStokComponent> {
                   ),
                 ),
                 TextFormField(
+                  readOnly: widget.readOnly ?? false,
                   style: FontFamilyConstant.primaryFont.copyWith(
                     color: ColorConstant.navyBlue,
                     fontSize: ScaleSize.getAdjustedFontSize(context, 12),

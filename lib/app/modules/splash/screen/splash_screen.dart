@@ -107,7 +107,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       if (state.data.isLogin) {
         Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (context) => InventorySoScreen()),
+          MaterialPageRoute(builder: (context) => InventoryScreen()),
           (route) => false,
         );
       } else {

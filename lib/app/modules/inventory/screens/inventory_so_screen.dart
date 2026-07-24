@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -35,15 +33,10 @@ class _InventorySoScreenState extends State<InventorySoScreen> {
                 return;
               }
 
-              AlertHelper.confirmDialog(
+              Navigator.pushAndRemoveUntil(
                 context,
-                'Keluar',
-                'Apakah Anda ingin menutup aplikasi atau tetap melanjutkan?',
-                onTap: () {
-                  if (context.mounted) {
-                    exit(0);
-                  }
-                },
+                MaterialPageRoute(builder: (context) => InventoryScreen()),
+                (route) => false,
               );
             },
             child: Scaffold(
@@ -57,6 +50,16 @@ class _InventorySoScreenState extends State<InventorySoScreen> {
                     fontSize: ScaleSize.getAdjustedFontSize(context, 20),
                     color: ColorConstant.shadesWhite,
                   ),
+                ),
+                leading: IconButton(
+                  onPressed: () {
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (context) => InventoryScreen()),
+                      (route) => false,
+                    );
+                  },
+                  icon: Icon(Icons.arrow_back, color: ColorConstant.shadesWhite),
                 ),
                 actions: [
                   IconButton(

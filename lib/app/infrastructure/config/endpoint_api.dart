@@ -95,4 +95,12 @@ class EndpointApi {
   static const String batchsSO = "/stok-api/batchs-so";
   static const String detailBatchSO = "/stok-api/detail-batch-so";
   static const String submitSo = "/stok-api/submit-so";
+  static const String barangMasuk = "/stok-api/barang-masuk";
+  static const String detailBarangMasuk = "/stok-api/detail-barang-masuk";
+  static const String kelengkapanProduk = "/stok-api/kelengkapan-produk";
+  static const String inputSnBarangmasuk = "/stok-api/input-sn-barangmasuk";
+  static const String loadViewSnBarangMasuk = "/stok-api/load-view-sn-barang-masuk";
+  static const String loadViewBarangMasuk = "/stok-api/load-view-barang-masuk";
+  static const String batalSnBarangMasuk = "/stok-api/batal-sn-barang-masuk";
+  static const String editQtyBarangMasuk = "/stok-api/edit-qty-barang-masuk";
 }

@@ -474,4 +474,186 @@ class InventoryRemoteDatasource extends BaseDioService {
       uri: EndpointApi.submitSo,
     );
   }
+
+  Future<Either<BaseResponseFailure, BarangMasukModelWithMeta>> barangMasuk(
+    String token,
+    Meta metaSo,
+    String? search,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var queryParams = {"page": metaSo.page, "per_page": metaSo.perPage, "search": search};
+    return await baseFunction<BaseResponseFailure, BarangMasukModelWithMeta>(
+      fromJson: (data) {
+        return BarangMasukModelWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: [],
+      responseMethod: dio.get(
+        EndpointApi.barangMasuk,
+        queryParameters: queryParams,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.barangMasuk,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, DetailBarangMasukModel>> detailBarangMasuk(
+    String token,
+    int barangMasukId,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var queryParams = {"barang_masuk_id": barangMasukId};
+    return await baseFunction<BaseResponseFailure, DetailBarangMasukModel>(
+      fromJson: (data) {
+        return DetailBarangMasukModel.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ['data'],
+      responseMethod: dio.get(
+        EndpointApi.detailBarangMasuk,
+        queryParameters: queryParams,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.detailBarangMasuk,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, KelengkapanProdukModelWithMeta>> kelengkapanProduk(
+    String token,
+    KelengkapanProdukDto dto,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var queryParams = dto.toJson();
+    return await baseFunction<BaseResponseFailure, KelengkapanProdukModelWithMeta>(
+      fromJson: (data) {
+        return KelengkapanProdukModelWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: [],
+      responseMethod: dio.get(
+        EndpointApi.kelengkapanProduk,
+        queryParameters: queryParams,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.kelengkapanProduk,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, Meta>> inputSnBarangmasuk(
+    String token,
+    SubmitBarangMasukModel data,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    return await baseFunction<BaseResponseFailure, Meta>(
+      fromJson: (data) {
+        return Meta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ["meta"],
+      responseMethod: dio.post(
+        EndpointApi.inputSnBarangmasuk,
+        data: data.toJson(),
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.inputSnBarangmasuk,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, LoadViewSnBarangMasukModelWithMeta>> loadViewSnBarangMasuk(
+    String token,
+    int barangMasukId,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var queryParams = {"barang_masuk_id": barangMasukId};
+    return await baseFunction<BaseResponseFailure, LoadViewSnBarangMasukModelWithMeta>(
+      fromJson: (data) {
+        return LoadViewSnBarangMasukModelWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: [],
+      responseMethod: dio.get(
+        EndpointApi.loadViewSnBarangMasuk,
+        queryParameters: queryParams,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.loadViewSnBarangMasuk,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, LoadViewBarangMasukModelWithMeta>> loadViewBarangMasuk(
+    String token,
+    int barangMasukId,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var queryParams = {"barang_masuk_id": barangMasukId};
+    return await baseFunction<BaseResponseFailure, LoadViewBarangMasukModelWithMeta>(
+      fromJson: (data) {
+        return LoadViewBarangMasukModelWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: [],
+      responseMethod: dio.get(
+        EndpointApi.loadViewBarangMasuk,
+        queryParameters: queryParams,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.loadViewBarangMasuk,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, Meta>> batalSnBarangMasuk(
+    String token,
+    BatalSnBarangMasukDto dto,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    return await baseFunction<BaseResponseFailure, Meta>(
+      fromJson: (data) {
+        return Meta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ["meta"],
+      responseMethod: dio.post(
+        EndpointApi.batalSnBarangMasuk,
+        data: dto.toJson(),
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.batalSnBarangMasuk,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, Meta>> editQtyBarangMasuk(
+    String token,
+    EditQtyBarangMasukDto dto,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    return await baseFunction<BaseResponseFailure, Meta>(
+      fromJson: (data) {
+        return Meta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ["meta"],
+      responseMethod: dio.post(
+        EndpointApi.editQtyBarangMasuk,
+        data: dto.toJson(),
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.editQtyBarangMasuk,
+    );
+  }
 }

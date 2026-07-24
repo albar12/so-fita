@@ -81,4 +81,177 @@ class InventoryRepositoryImpl implements InventoryRepository {
       }
     });
   }
+
+  @override
+  Future<Either<BaseResponseFailure, BarangMasukModelWithMeta>> barangMasuk(
+    Meta metaSo,
+    String? search,
+  ) async {
+    return await executeWithTokenRetry<BarangMasukModelWithMeta>((token) async {
+      try {
+        var result = await remote.barangMasuk(token, metaSo, search);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, DetailBarangMasukModel>> detailBarangMasuk(
+    int barangMasukId,
+  ) async {
+    return await executeWithTokenRetry<DetailBarangMasukModel>((token) async {
+      try {
+        var result = await remote.detailBarangMasuk(token, barangMasukId);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, SubmitBarangMasukModel>> submitBarangMasukInitial(
+    DetailBarangMasukModel detailBarangMasukModel,
+  ) async {
+    try {
+      SubmitBarangMasukModel submitBarangMasukModel = SubmitBarangMasukModel(
+        barangMasukId: detailBarangMasukModel.barangMasukDetailModel.barangMasukId,
+        noDokument: detailBarangMasukModel.barangMasukDetailModel.noDokument,
+        spId: detailBarangMasukModel.barangMasukDetailModel.spId,
+        bankId: detailBarangMasukModel.barangMasukDetailModel.bankId,
+        detailBarangMasukId: null,
+        produk: null,
+        serialNumber: null,
+        kelengkapan: null,
+        qty: null,
+      );
+      return Right(submitBarangMasukModel);
+    } catch (e) {
+      return Left(
+        BaseResponseFailure(
+          meta: Meta(status: 500, message: "Terjadi kesalahan. Silahkan Periksa kembali."),
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, KelengkapanProdukModelWithMeta>> kelengkapanProduk(
+    KelengkapanProdukDto dto,
+  ) async {
+    return await executeWithTokenRetry<KelengkapanProdukModelWithMeta>((token) async {
+      try {
+        var result = await remote.kelengkapanProduk(token, dto);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, Meta>> inputSnBarangmasuk(SubmitBarangMasukModel data) async {
+    return await executeWithTokenRetry<Meta>((token) async {
+      try {
+        var result = await remote.inputSnBarangmasuk(token, data);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, LoadViewSnBarangMasukModelWithMeta>> loadViewSnBarangMasuk(
+    int barangMasukId,
+  ) async {
+    return await executeWithTokenRetry<LoadViewSnBarangMasukModelWithMeta>((token) async {
+      try {
+        var result = await remote.loadViewSnBarangMasuk(token, barangMasukId);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, LoadViewBarangMasukModelWithMeta>> loadViewBarangMasuk(
+    int barangMasukId,
+  ) async {
+    return await executeWithTokenRetry<LoadViewBarangMasukModelWithMeta>((token) async {
+      try {
+        var result = await remote.loadViewBarangMasuk(token, barangMasukId);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, Meta>> batalSnBarangMasuk(BatalSnBarangMasukDto dto) async {
+    return await executeWithTokenRetry<Meta>((token) async {
+      try {
+        var result = await remote.batalSnBarangMasuk(token, dto);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, Meta>> editQtyBarangMasuk(EditQtyBarangMasukDto dto) async {
+    return await executeWithTokenRetry<Meta>((token) async {
+      try {
+        var result = await remote.editQtyBarangMasuk(token, dto);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
 }
