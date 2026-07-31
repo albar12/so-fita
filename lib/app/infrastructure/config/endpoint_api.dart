@@ -103,4 +103,10 @@ class EndpointApi {
   static const String loadViewBarangMasuk = "/stok-api/load-view-barang-masuk";
   static const String batalSnBarangMasuk = "/stok-api/batal-sn-barang-masuk";
   static const String editQtyBarangMasuk = "/stok-api/edit-qty-barang-masuk";
+  static const String transferSp = "/stok-api/transfer-sp";
+  static const String detailTransferSp = "/stok-api/detail-transfer-sp";
+  static const String loadViewSnTransferSp = "/stok-api/load-view-sn-transfer-sp";
+  static const String kelengkapanProdukTransfer = "/stok-api/kelengkapan-produk-transfer";
+  static const String inputSnTransfersp = "/stok-api/input-sn-transfersp";
+  static const String batalSnTransferSp = "/stok-api/batal-sn-transfer-sp";
 }

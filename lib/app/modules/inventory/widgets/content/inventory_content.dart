@@ -39,6 +39,21 @@ class InventoryContent extends StatelessWidget {
                 SizedBox(height: 10),
                 InventoryMenuComponent(
                   size: size,
+                  title: "Transfer SP",
+                  description:
+                      "Menu ini untuk melakukan proses input serial number atau qty dari transfer sp",
+                  icon: Image.asset("assets/images/img_transfer_inventory.png"),
+                  onTap: () {
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (context) => InventoryTransferSpScreen()),
+                      (route) => false,
+                    );
+                  },
+                ),
+                SizedBox(height: 10),
+                InventoryMenuComponent(
+                  size: size,
                   title: "Stok Opname",
                   description: "Menu ini untuk melakukan stok opname inventory",
                   icon: Image.asset("assets/images/img_stok_opname.png"),

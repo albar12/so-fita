@@ -84,7 +84,8 @@ class InventoryFormBarangMasukContent extends StatelessWidget {
               ),
               SizedBox(height: 10),
               if (state.data.submitBarangMasukModel?.produk?.jenisSn == "Ya" &&
-                  state.data.submitBarangMasukModel?.produk != null) ...[
+                  state.data.submitBarangMasukModel?.produk != null &&
+                  detailBarangMasukModel.barangMasukDetailModel.status != "Approve") ...[
                 ScanCardStokComponent(
                   title: "Serial Number",
                   hintText: "Input Serial Number",
@@ -136,7 +137,9 @@ class InventoryFormBarangMasukContent extends StatelessWidget {
                       DataColumn(label: Text('Kategori')),
                       DataColumn(label: Text('Produk')),
                       DataColumn(label: Text('Kelengkapan')),
-                      DataColumn(label: Text('Aksi')),
+                      if (detailBarangMasukModel.barangMasukDetailModel.status != "Approve") ...[
+                        DataColumn(label: Text('Aksi')),
+                      ],
                     ],
                     rows: List<DataRow>.generate(state.data.loadViewSnBarangMasuk?.length ?? 0, (
                       index,
@@ -168,33 +171,36 @@ class InventoryFormBarangMasukContent extends StatelessWidget {
                               style: FontFamilyConstant.primaryFont.copyWith(),
                             ),
                           ),
-                          DataCell(
-                            IconButton(
-                              onPressed: () {
-                                final rootContext = Navigator.of(
-                                  context,
-                                  rootNavigator: true,
-                                ).context;
+                          if (detailBarangMasukModel.barangMasukDetailModel.status !=
+                              "Approve") ...[
+                            DataCell(
+                              IconButton(
+                                onPressed: () {
+                                  final rootContext = Navigator.of(
+                                    context,
+                                    rootNavigator: true,
+                                  ).context;
 
-                                AlertHelper.confirmDialog(
-                                  context,
-                                  'Hapus SN',
-                                  'Apakah anda yakin akan hapus sn?',
-                                  onTap: () {
-                                    context.loaderOverlay.show();
-                                    BatalSnBarangMasukDto dto = BatalSnBarangMasukDto(
-                                      snId: loadViewSnBarangMasukModel?.snId ?? 0,
-                                      detailBarangMasukId:
-                                          loadViewSnBarangMasukModel?.detailBarangMasukId ?? 0,
-                                    );
-                                    cubit.batalSnBarangMasuk(dto);
-                                    Navigator.of(rootContext, rootNavigator: true).pop();
-                                  },
-                                );
-                              },
-                              icon: Icon(Icons.delete, color: ColorConstant.redOrange),
+                                  AlertHelper.confirmDialog(
+                                    context,
+                                    'Hapus SN',
+                                    'Apakah anda yakin akan hapus sn?',
+                                    onTap: () {
+                                      context.loaderOverlay.show();
+                                      BatalSnBarangMasukDto dto = BatalSnBarangMasukDto(
+                                        snId: loadViewSnBarangMasukModel?.snId ?? 0,
+                                        detailBarangMasukId:
+                                            loadViewSnBarangMasukModel?.detailBarangMasukId ?? 0,
+                                      );
+                                      cubit.batalSnBarangMasuk(dto);
+                                      Navigator.of(rootContext, rootNavigator: true).pop();
+                                    },
+                                  );
+                                },
+                                icon: Icon(Icons.delete, color: ColorConstant.redOrange),
+                              ),
                             ),
-                          ),
+                          ],
                         ],
                       );
                     }),
@@ -217,7 +223,9 @@ class InventoryFormBarangMasukContent extends StatelessWidget {
                       DataColumn(label: Text('Produk')),
                       DataColumn(label: Text('Qty')),
                       DataColumn(label: Text('Qty Input')),
-                      DataColumn(label: Text('Aksi')),
+                      if (detailBarangMasukModel.barangMasukDetailModel.status != "Approve") ...[
+                        DataColumn(label: Text('Aksi')),
+                      ],
                     ],
                     rows: List<DataRow>.generate(state.data.loadViewBarangMasuk?.length ?? 0, (
                       index,
@@ -249,19 +257,22 @@ class InventoryFormBarangMasukContent extends StatelessWidget {
                               style: FontFamilyConstant.primaryFont.copyWith(),
                             ),
                           ),
-                          DataCell(
-                            IconButton(
-                              onPressed: () {
-                                showEditQtyDialog(
-                                  size,
-                                  context: context,
-                                  initialQty: loadViewBarangMasuk.qtyInput ?? 0,
-                                  detailBarangMasukId: loadViewBarangMasuk.detailBarangMasukId,
-                                );
-                              },
-                              icon: Icon(Icons.edit, color: ColorConstant.yellowSea),
+                          if (detailBarangMasukModel.barangMasukDetailModel.status !=
+                              "Approve") ...[
+                            DataCell(
+                              IconButton(
+                                onPressed: () {
+                                  showEditQtyDialog(
+                                    size,
+                                    context: context,
+                                    initialQty: loadViewBarangMasuk.qtyInput ?? 0,
+                                    detailBarangMasukId: loadViewBarangMasuk.detailBarangMasukId,
+                                  );
+                                },
+                                icon: Icon(Icons.edit, color: ColorConstant.yellowSea),
+                              ),
                             ),
-                          ),
+                          ],
                         ],
                       );
                     }),

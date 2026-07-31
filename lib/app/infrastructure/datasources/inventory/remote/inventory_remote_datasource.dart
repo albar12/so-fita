@@ -656,4 +656,141 @@ class InventoryRemoteDatasource extends BaseDioService {
       uri: EndpointApi.editQtyBarangMasuk,
     );
   }
+
+  Future<Either<BaseResponseFailure, TransferSpModelWithMeta>> transferSp(
+    String token,
+    Meta metaSo,
+    String? search,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var queryParams = {"page": metaSo.page, "per_page": metaSo.perPage, "search": search};
+    return await baseFunction<BaseResponseFailure, TransferSpModelWithMeta>(
+      fromJson: (data) {
+        return TransferSpModelWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: [],
+      responseMethod: dio.get(
+        EndpointApi.transferSp,
+        queryParameters: queryParams,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.transferSp,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, DetailTransferSpModel>> detailTransferSp(
+    String token,
+    int transferId,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var queryParams = {"transfer_id": transferId};
+    return await baseFunction<BaseResponseFailure, DetailTransferSpModel>(
+      fromJson: (data) {
+        return DetailTransferSpModel.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ['data'],
+      responseMethod: dio.get(
+        EndpointApi.detailTransferSp,
+        queryParameters: queryParams,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.detailTransferSp,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, LoadViewSnTransferSpModelWithMeta>> loadViewSnTransferSp(
+    String token,
+    int transferId,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var queryParams = {"transfer_id": transferId};
+    return await baseFunction<BaseResponseFailure, LoadViewSnTransferSpModelWithMeta>(
+      fromJson: (data) {
+        return LoadViewSnTransferSpModelWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: [],
+      responseMethod: dio.get(
+        EndpointApi.loadViewSnTransferSp,
+        queryParameters: queryParams,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.loadViewSnTransferSp,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, KelengkapanProdukModelWithMeta>> kelengkapanProdukTransfer(
+    String token,
+    KelengkapanProdukTransferDto dto,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    var queryParams = dto.toJson();
+    return await baseFunction<BaseResponseFailure, KelengkapanProdukModelWithMeta>(
+      fromJson: (data) {
+        return KelengkapanProdukModelWithMeta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: [],
+      responseMethod: dio.get(
+        EndpointApi.kelengkapanProdukTransfer,
+        queryParameters: queryParams,
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.kelengkapanProdukTransfer,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, Meta>> inputSnTransferSP(
+    String token,
+    SubmitTransferSpModel data,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    return await baseFunction<BaseResponseFailure, Meta>(
+      fromJson: (data) {
+        return Meta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ["meta"],
+      responseMethod: dio.post(
+        EndpointApi.inputSnTransfersp,
+        data: data.toJson(),
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.inputSnTransfersp,
+    );
+  }
+
+  Future<Either<BaseResponseFailure, Meta>> batalSnTransferSp(
+    String token,
+    BatalSnTransferIdDto dto,
+  ) async {
+    var headers = {"Authorization": "Bearer $token"};
+    return await baseFunction<BaseResponseFailure, Meta>(
+      fromJson: (data) {
+        return Meta.fromJson(data);
+      },
+      fromJsonError: (data) {
+        return BaseResponseFailure.fromJson(data);
+      },
+      keyData: ["meta"],
+      responseMethod: dio.post(
+        EndpointApi.batalSnTransferSp,
+        data: dto.toJson(),
+        options: Options(headers: headers),
+      ),
+      uri: EndpointApi.batalSnTransferSp,
+    );
+  }
 }

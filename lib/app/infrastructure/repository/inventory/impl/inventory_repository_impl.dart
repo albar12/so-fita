@@ -254,4 +254,141 @@ class InventoryRepositoryImpl implements InventoryRepository {
       }
     });
   }
+
+  @override
+  Future<Either<BaseResponseFailure, TransferSpModelWithMeta>> transferSp(
+    Meta metaSo,
+    String? search,
+  ) async {
+    return await executeWithTokenRetry<TransferSpModelWithMeta>((token) async {
+      try {
+        var result = await remote.transferSp(token, metaSo, search);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, DetailTransferSpModel>> detailTransferSp(
+    int transferId,
+  ) async {
+    return await executeWithTokenRetry<DetailTransferSpModel>((token) async {
+      try {
+        var result = await remote.detailTransferSp(token, transferId);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, SubmitTransferSpModel>> submitTransferSpInitial(
+    DetailTransferSpModel detailTransferSpModel,
+  ) async {
+    try {
+      SubmitTransferSpModel submitTransferSpModel = SubmitTransferSpModel(
+        transferId: detailTransferSpModel.transferSpDetailModel.transferId,
+        noDokument: detailTransferSpModel.transferSpDetailModel.noDokument,
+        spId: detailTransferSpModel.transferSpDetailModel.spId,
+        bankId: detailTransferSpModel.transferSpDetailModel.bankId,
+        detailTransferId: null,
+        produk: null,
+        serialNumber: null,
+        kelengkapan: null,
+        qty: null,
+      );
+      return Right(submitTransferSpModel);
+    } catch (e) {
+      return Left(
+        BaseResponseFailure(
+          meta: Meta(status: 500, message: "Terjadi kesalahan. Silahkan Periksa kembali."),
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, LoadViewSnTransferSpModelWithMeta>> loadViewSnTransferSp(
+    int transferId,
+  ) async {
+    return await executeWithTokenRetry<LoadViewSnTransferSpModelWithMeta>((token) async {
+      try {
+        var result = await remote.loadViewSnTransferSp(token, transferId);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, KelengkapanProdukModelWithMeta>> kelengkapanProdukTransfer(
+    KelengkapanProdukTransferDto dto,
+  ) async {
+    return await executeWithTokenRetry<KelengkapanProdukModelWithMeta>((token) async {
+      try {
+        var result = await remote.kelengkapanProdukTransfer(token, dto);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, Meta>> inputSnTransferSP(SubmitTransferSpModel data) async {
+    return await executeWithTokenRetry<Meta>((token) async {
+      try {
+        var result = await remote.inputSnTransferSP(token, data);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Future<Either<BaseResponseFailure, Meta>> batalSnTransferSp(BatalSnTransferIdDto dto) async {
+    return await executeWithTokenRetry<Meta>((token) async {
+      try {
+        var result = await remote.batalSnTransferSp(token, dto);
+        return result;
+      } catch (e) {
+        customErrorLog(e.toString());
+        return Left(
+          BaseResponseFailure(
+            meta: Meta(message: "Terjadi Kesalahan Silahkan Coba lagi dan Hubungi CS"),
+          ),
+        );
+      }
+    });
+  }
 }

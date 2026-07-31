@@ -21,6 +21,7 @@ class InventoryStateData extends Equatable {
   final bool enablePullUp;
   final bool successSubmitSo;
   final bool successDetailBarangMasuk;
+  final bool successDetailtransferSp;
   final bool kelengkapanShow;
   final bool inputSnSuccess;
   final bool viewSnShow;
@@ -49,6 +50,8 @@ class InventoryStateData extends Equatable {
   final StokOpnameModel? stokOpnameModel;
   final DetailBarangMasukModel? detailBarangMasukModel;
   final SubmitBarangMasukModel? submitBarangMasukModel;
+  final DetailTransferSpModel? detailTransferSpModel;
+  final SubmitTransferSpModel? submitTransferSpModel;
   final List<PeriferalStokModel>? dataPeriferalStok;
   final List<ReturTypeModel>? dataReturType;
   final List<ProductModel>? product;
@@ -71,6 +74,8 @@ class InventoryStateData extends Equatable {
   final List<KelengkapanProdukModel>? kelengkapanProduk;
   final List<LoadViewSnBarangMasukModel>? loadViewSnBarangMasuk;
   final List<LoadViewBarangMasukModel>? loadViewBarangMasuk;
+  final List<TransferSpModel>? transferSp;
+  final List<LoadViewSnTransferSpModel>? loadViewSnTransferSp;
   final String? latitude;
   final String? longitude;
 
@@ -95,6 +100,7 @@ class InventoryStateData extends Equatable {
     this.enablePullUp = true,
     this.successSubmitSo = false,
     this.successDetailBarangMasuk = false,
+    this.successDetailtransferSp = false,
     this.kelengkapanShow = false,
     this.inputSnSuccess = false,
     this.viewSnShow = false,
@@ -123,6 +129,8 @@ class InventoryStateData extends Equatable {
     this.stokOpnameModel,
     this.detailBarangMasukModel,
     this.submitBarangMasukModel,
+    this.detailTransferSpModel,
+    this.submitTransferSpModel,
     this.dataPeriferalStok,
     this.dataReturType,
     this.product,
@@ -145,6 +153,8 @@ class InventoryStateData extends Equatable {
     this.kelengkapanProduk,
     this.loadViewSnBarangMasuk,
     this.loadViewBarangMasuk,
+    this.transferSp,
+    this.loadViewSnTransferSp,
     this.latitude,
     this.longitude,
   });
@@ -170,6 +180,7 @@ class InventoryStateData extends Equatable {
     enablePullUp,
     successSubmitSo,
     successDetailBarangMasuk,
+    successDetailtransferSp,
     kelengkapanShow,
     inputSnSuccess,
     viewSnShow,
@@ -198,6 +209,8 @@ class InventoryStateData extends Equatable {
     stokOpnameModel,
     detailBarangMasukModel,
     submitBarangMasukModel,
+    detailTransferSpModel,
+    submitTransferSpModel,
     dataPeriferalStok,
     dataReturType,
     product,
@@ -220,6 +233,8 @@ class InventoryStateData extends Equatable {
     kelengkapanProduk,
     loadViewSnBarangMasuk,
     loadViewBarangMasuk,
+    transferSp,
+    loadViewSnTransferSp,
     latitude,
     longitude,
   ];
@@ -245,6 +260,7 @@ class InventoryStateData extends Equatable {
     bool? enablePullUp,
     bool? successSubmitSo,
     bool? successDetailBarangMasuk,
+    bool? successDetailtransferSp,
     bool? kelengkapanShow,
     bool? inputSnSuccess,
     bool? viewSnShow,
@@ -273,6 +289,8 @@ class InventoryStateData extends Equatable {
     StokOpnameModel? stokOpnameModel,
     DetailBarangMasukModel? detailBarangMasukModel,
     SubmitBarangMasukModel? submitBarangMasukModel,
+    DetailTransferSpModel? detailTransferSpModel,
+    SubmitTransferSpModel? submitTransferSpModel,
     List<PeriferalStokModel>? dataPeriferalStok,
     List<ReturTypeModel>? dataReturType,
     List<ProductModel>? product,
@@ -295,6 +313,8 @@ class InventoryStateData extends Equatable {
     List<KelengkapanProdukModel>? kelengkapanProduk,
     List<LoadViewSnBarangMasukModel>? loadViewSnBarangMasuk,
     List<LoadViewBarangMasukModel>? loadViewBarangMasuk,
+    List<TransferSpModel>? transferSp,
+    List<LoadViewSnTransferSpModel>? loadViewSnTransferSp,
     String? latitude,
     String? longitude,
   }) {
@@ -318,6 +338,7 @@ class InventoryStateData extends Equatable {
       enablePullUp: enablePullUp ?? this.enablePullUp,
       successSubmitSo: successSubmitSo ?? this.successSubmitSo,
       successDetailBarangMasuk: successDetailBarangMasuk ?? this.successDetailBarangMasuk,
+      successDetailtransferSp: successDetailtransferSp ?? this.successDetailtransferSp,
       kelengkapanShow: kelengkapanShow ?? this.kelengkapanShow,
       inputSnSuccess: inputSnSuccess ?? this.inputSnSuccess,
       viewSnShow: viewSnShow ?? this.viewSnShow,
@@ -347,6 +368,8 @@ class InventoryStateData extends Equatable {
       stokOpnameModel: stokOpnameModel ?? this.stokOpnameModel,
       detailBarangMasukModel: detailBarangMasukModel ?? this.detailBarangMasukModel,
       submitBarangMasukModel: submitBarangMasukModel ?? this.submitBarangMasukModel,
+      detailTransferSpModel: detailTransferSpModel ?? this.detailTransferSpModel,
+      submitTransferSpModel: submitTransferSpModel ?? this.submitTransferSpModel,
       dataPeriferalStok: dataPeriferalStok ?? this.dataPeriferalStok,
       dataReturType: dataReturType ?? this.dataReturType,
       product: product ?? this.product,
@@ -369,6 +392,8 @@ class InventoryStateData extends Equatable {
       kelengkapanProduk: kelengkapanProduk ?? this.kelengkapanProduk,
       loadViewSnBarangMasuk: loadViewSnBarangMasuk ?? this.loadViewSnBarangMasuk,
       loadViewBarangMasuk: loadViewBarangMasuk ?? this.loadViewBarangMasuk,
+      transferSp: transferSp ?? this.transferSp,
+      loadViewSnTransferSp: loadViewSnTransferSp ?? this.loadViewSnTransferSp,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
     );

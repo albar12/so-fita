@@ -444,4 +444,235 @@ class InventoryCubit extends Cubit<InventoryState> {
       },
     );
   }
+
+  Future<void> transferSp(Meta metaSo, {String? search}) async {
+    emit(InventoryLoading(data));
+    var result = await repository.transferSp(metaSo, search);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          transferSp: r.data,
+          metaSo: r.meta,
+          enablePullUp: true,
+          successGetBatchs: true,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> loadTransferSp(Meta metaSo) async {
+    emit(InventoryLoadBatch(data));
+    var result = await repository.transferSp(metaSo, null);
+    result.fold(
+      (l) {
+        data = data.copyWith(failure: some(l));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) async {
+        var resultTransferSP = r.data;
+        final previousTransferSP = data.transferSp ?? [];
+        final newTransferSP = [...previousTransferSP, ...resultTransferSP];
+        data = data.copyWith(
+          transferSp: newTransferSP,
+          enablePullUp: r.meta.page! < r.meta.lastPage! ? true : false,
+          metaSo: r.meta,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> searchTransferSp(Meta metaSo, {String? search}) async {
+    var result = await repository.transferSp(metaSo, search);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          transferSp: r.data,
+          metaSo: r.meta,
+          enablePullUp: true,
+          successGetBatchs: true,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> detailTransferSp(int transferId) async {
+    emit(InventoryDetailProcess(data));
+    var result = await repository.detailTransferSp(transferId);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          detailTransferSpModel: r,
+          successDetailtransferSp: true,
+          viewSnShow: false,
+          viewShow: false,
+          inputSnSuccess: false,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> submitTransferSPInitial(DetailTransferSpModel detailTransferSpModel) async {
+    emit(InventoryLoading(data));
+    var result = await repository.submitTransferSpInitial(detailTransferSpModel);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(submitTransferSpModel: r);
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> submitTransferSpUpdate(SubmitTransferSpModel submitTransferSpModel) async {
+    emit(InventorySoUpdate(data));
+    data = data.copyWith(
+      submitTransferSpModel: submitTransferSpModel,
+      kelengkapanShow: false,
+      viewSnShow: false,
+      viewShow: false,
+      inputSnSuccess: false,
+      batalSnSuccess: false,
+      editQtySuccess: false,
+    );
+    if (!isClosed) {
+      emit(InventoryLoaded(data));
+    }
+  }
+
+  Future<void> loadViewSnTransferSp(int transferId) async {
+    data = data.copyWith(viewSnShow: true, successDetailtransferSp: false);
+    emit(InventoryDetailProcess(data));
+    var result = await repository.loadViewSnTransferSp(transferId);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          loadViewSnTransferSp: r.data,
+          viewSnShow: true,
+          viewShow: false,
+          successDetailtransferSp: false,
+          inputSnSuccess: false,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> kelengkapanTransferSpDialog(KelengkapanProdukTransferDto dto) async {
+    emit(InventoryDetailProcess(data));
+    var result = await repository.kelengkapanProdukTransfer(dto);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          kelengkapanProduk: r.data,
+          kelengkapanShow: true,
+          inputSnSuccess: false,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> inputSnTransferSP(SubmitTransferSpModel dto) async {
+    emit(InventoryProcessing(data));
+    var result = await repository.inputSnTransferSP(dto);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          inputSnSuccess: true,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+          kelengkapanShow: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> batalSnTransferSp(BatalSnTransferIdDto dto) async {
+    emit(InventoryProcessing(data));
+    var result = await repository.batalSnTransferSp(dto);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(batalSnSuccess: true, editQtySuccess: false);
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
 }

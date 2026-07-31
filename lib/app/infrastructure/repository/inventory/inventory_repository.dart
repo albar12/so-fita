@@ -29,4 +29,20 @@ abstract class InventoryRepository {
   );
   Future<Either<BaseResponseFailure, Meta>> batalSnBarangMasuk(BatalSnBarangMasukDto dto);
   Future<Either<BaseResponseFailure, Meta>> editQtyBarangMasuk(EditQtyBarangMasukDto dto);
+  Future<Either<BaseResponseFailure, TransferSpModelWithMeta>> transferSp(
+    Meta metaSo,
+    String? search,
+  );
+  Future<Either<BaseResponseFailure, DetailTransferSpModel>> detailTransferSp(int transferId);
+  Future<Either<BaseResponseFailure, SubmitTransferSpModel>> submitTransferSpInitial(
+    DetailTransferSpModel detailTransferSpModel,
+  );
+  Future<Either<BaseResponseFailure, LoadViewSnTransferSpModelWithMeta>> loadViewSnTransferSp(
+    int transferId,
+  );
+  Future<Either<BaseResponseFailure, KelengkapanProdukModelWithMeta>> kelengkapanProdukTransfer(
+    KelengkapanProdukTransferDto dto,
+  );
+  Future<Either<BaseResponseFailure, Meta>> inputSnTransferSP(SubmitTransferSpModel data);
+  Future<Either<BaseResponseFailure, Meta>> batalSnTransferSp(BatalSnTransferIdDto dto);
 }
