@@ -132,15 +132,35 @@ class _InventoryFormTransferSpScreenState extends State<InventoryFormTransferSpS
 
       if (state.data.successDetailtransferSp) {
         if (state.data.submitTransferSpModel?.produk?.jenisSn == "Ya") {
-          _cubit.loadViewSnTransferSp(
-            int.parse(widget.detailTransferSpModel.transferSpDetailModel.transferId),
-          );
+          if (widget.detailTransferSpModel.transferSpDetailModel.status == "Pengiriman" ||
+              widget.detailTransferSpModel.transferSpDetailModel.status == "Terima Barang" ||
+              widget.detailTransferSpModel.transferSpDetailModel.status ==
+                  "Need Approval Penerimaan" ||
+              widget.detailTransferSpModel.transferSpDetailModel.status == "Done") {
+            _cubit.loadViewSnPenerimaan(
+              int.parse(widget.detailTransferSpModel.transferSpDetailModel.transferId),
+            );
+          } else {
+            _cubit.loadViewSnTransferSp(
+              int.parse(widget.detailTransferSpModel.transferSpDetailModel.transferId),
+            );
+          }
         }
 
         if (state.data.submitTransferSpModel?.produk?.jenisSn != "Ya") {
-          _cubit.loadViewBarangMasuk(
-            int.parse(widget.detailTransferSpModel.transferSpDetailModel.transferId),
-          );
+          if (widget.detailTransferSpModel.transferSpDetailModel.status == "Pengiriman" ||
+              widget.detailTransferSpModel.transferSpDetailModel.status == "Terima Barang" ||
+              widget.detailTransferSpModel.transferSpDetailModel.status ==
+                  "Need Approval Penerimaan" ||
+              widget.detailTransferSpModel.transferSpDetailModel.status == "Done") {
+            _cubit.loadViewPenerimaan(
+              int.parse(widget.detailTransferSpModel.transferSpDetailModel.transferId),
+            );
+          } else {
+            _cubit.loadViewTransferSp(
+              int.parse(widget.detailTransferSpModel.transferSpDetailModel.transferId),
+            );
+          }
         }
       }
 
@@ -308,13 +328,47 @@ class _InventoryFormTransferSpScreenState extends State<InventoryFormTransferSpS
 
                                     AlertHelper.confirmDialog(
                                       rootContext,
-                                      'Submit Transfer SP',
-                                      'Apakah anda yakin akan submit transfer sp?',
+                                      widget.detailTransferSpModel.transferSpDetailModel.status ==
+                                                  "Pengiriman" ||
+                                              widget
+                                                      .detailTransferSpModel
+                                                      .transferSpDetailModel
+                                                      .status ==
+                                                  "Terima Barang"
+                                          ? "Submit Penerimaan"
+                                          : 'Submit Transfer SP',
+                                      widget.detailTransferSpModel.transferSpDetailModel.status ==
+                                                  "Pengiriman" ||
+                                              widget
+                                                      .detailTransferSpModel
+                                                      .transferSpDetailModel
+                                                      .status ==
+                                                  "Terima Barang"
+                                          ? 'Apakah anda yakin akan submit penerimaan?'
+                                          : 'Apakah anda yakin akan submit transfer sp?',
                                       onTap: () {
                                         context.loaderOverlay.show();
+
                                         submitTransferSpModel.kelengkapan = values.join(",");
+                                        if (widget
+                                                    .detailTransferSpModel
+                                                    .transferSpDetailModel
+                                                    .status ==
+                                                "Pengiriman" ||
+                                            widget
+                                                    .detailTransferSpModel
+                                                    .transferSpDetailModel
+                                                    .status ==
+                                                "Terima Barang") {
+                                          cubit.inputSnPenerimaan(
+                                            state.data.submitTransferSpModel!,
+                                          );
+                                        } else {
+                                          cubit.inputSnTransferSP(
+                                            state.data.submitTransferSpModel!,
+                                          );
+                                        }
                                         // cubit.submitBarangMasukUpdate(submitBarangMasukModel);
-                                        cubit.inputSnTransferSP(state.data.submitTransferSpModel!);
                                         // Navigator.of(rootContext, rootNavigator: true).pop();
                                         // 1. Tutup Confirm Dialog
                                         Navigator.of(rootContext, rootNavigator: true).pop();

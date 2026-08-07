@@ -62,15 +62,35 @@ class InventoryFormTransferSpContent extends StatelessWidget {
                   state.data.submitTransferSpModel?.qty = null;
                   cubit.submitTransferSpUpdate(state.data.submitTransferSpModel!);
                   if (state.data.submitTransferSpModel?.produk?.jenisSn == "Ya") {
-                    cubit.loadViewSnTransferSp(
-                      int.parse(state.data.submitTransferSpModel?.transferId ?? "0"),
-                    );
+                    if (detailTransferSpModel.transferSpDetailModel.status == "Pengiriman" ||
+                        detailTransferSpModel.transferSpDetailModel.status == "Terima Barang" ||
+                        detailTransferSpModel.transferSpDetailModel.status ==
+                            "Need Approval Penerimaan" ||
+                        detailTransferSpModel.transferSpDetailModel.status == "Done") {
+                      cubit.loadViewSnPenerimaan(
+                        int.parse(state.data.submitTransferSpModel?.transferId ?? "0"),
+                      );
+                    } else {
+                      cubit.loadViewSnTransferSp(
+                        int.parse(state.data.submitTransferSpModel?.transferId ?? "0"),
+                      );
+                    }
                   }
 
                   if (state.data.submitTransferSpModel?.produk?.jenisSn != "Ya") {
-                    cubit.loadViewSnTransferSp(
-                      int.parse(state.data.submitTransferSpModel?.transferId ?? "0"),
-                    );
+                    if (detailTransferSpModel.transferSpDetailModel.status == "Pengiriman" ||
+                        detailTransferSpModel.transferSpDetailModel.status == "Terima Barang" ||
+                        detailTransferSpModel.transferSpDetailModel.status ==
+                            "Need Approval Penerimaan" ||
+                        detailTransferSpModel.transferSpDetailModel.status == "Done") {
+                      cubit.loadViewPenerimaan(
+                        int.parse(state.data.submitTransferSpModel?.transferId ?? "0"),
+                      );
+                    } else {
+                      cubit.loadViewTransferSp(
+                        int.parse(state.data.submitTransferSpModel?.transferId ?? "0"),
+                      );
+                    }
                   }
                 },
                 validator: (value) {
@@ -84,7 +104,8 @@ class InventoryFormTransferSpContent extends StatelessWidget {
               SizedBox(height: 10),
               if (state.data.submitTransferSpModel?.produk?.jenisSn == "Ya" &&
                   state.data.submitTransferSpModel?.produk != null &&
-                  detailTransferSpModel.transferSpDetailModel.status != "Approve") ...[
+                  detailTransferSpModel.transferSpDetailModel.status != "Approve" &&
+                  detailTransferSpModel.transferSpDetailModel.status != "Done") ...[
                 ScanCardStokComponent(
                   title: "Serial Number",
                   hintText: "Input Serial Number",
@@ -104,7 +125,14 @@ class InventoryFormTransferSpContent extends StatelessWidget {
                         produkId: state.data.submitTransferSpModel?.produk?.id ?? 0,
                         sn: value,
                       );
-                      cubit.kelengkapanTransferSpDialog(dto);
+                      if (detailTransferSpModel.transferSpDetailModel.status == "Pengiriman" ||
+                          detailTransferSpModel.transferSpDetailModel.status == "Terima Barang" ||
+                          detailTransferSpModel.transferSpDetailModel.status ==
+                              "Need Approval Penerimaan") {
+                        cubit.kelengkapanProdukPenerimaan(dto);
+                      } else {
+                        cubit.kelengkapanTransferSpDialog(dto);
+                      }
                     }
                   },
                   validator: (value) {
@@ -132,23 +160,45 @@ class InventoryFormTransferSpContent extends StatelessWidget {
                     minWidth: 600,
                     columns: [
                       DataColumn2(label: Text('SN')),
-                      DataColumn(label: Text('Kategori')),
-                      DataColumn(label: Text('Produk')),
-                      DataColumn(label: Text('Kelengkapan')),
-                      if (detailTransferSpModel.transferSpDetailModel.status != "Approve") ...[
-                        DataColumn(label: Text('Aksi')),
+                      DataColumn2(label: Text('Kategori')),
+                      DataColumn2(label: Text('Produk')),
+                      DataColumn2(label: Text('Kelengkapan')),
+                      if (detailTransferSpModel.transferSpDetailModel.status == "Pengiriman" ||
+                          detailTransferSpModel.transferSpDetailModel.status == "Terima Barang" ||
+                          detailTransferSpModel.transferSpDetailModel.status ==
+                              "Need Approval Penerimaan" ||
+                          detailTransferSpModel.transferSpDetailModel.status == "Done") ...[
+                        DataColumn2(
+                          label: Text('Kelengkapan Terima'),
+                          fixedWidth: size.width * 0.4,
+                        ),
+                      ],
+                      if ((detailTransferSpModel.transferSpDetailModel.status != "Approve" &&
+                          detailTransferSpModel.transferSpDetailModel.status != "Done")) ...[
+                        DataColumn2(label: Text('Aksi')),
                       ],
                     ],
                     rows: List<DataRow>.generate(state.data.loadViewSnTransferSp?.length ?? 0, (
                       index,
                     ) {
                       var loadViewSnTransferSpModel = state.data.loadViewSnTransferSp?[index];
+
                       return DataRow(
                         cells: [
                           DataCell(
                             Text(
                               loadViewSnTransferSpModel?.sn ?? '',
-                              style: FontFamilyConstant.primaryFont.copyWith(),
+                              style: FontFamilyConstant.primaryFont.copyWith(
+                                color:
+                                    (detailTransferSpModel.transferSpDetailModel.status ==
+                                                "Pengiriman" ||
+                                            detailTransferSpModel.transferSpDetailModel.status ==
+                                                "Terima Barang") &&
+                                        loadViewSnTransferSpModel?.kelengkapan ==
+                                            loadViewSnTransferSpModel?.kelengkapanTerima
+                                    ? ColorConstant.oceanGreen
+                                    : null,
+                              ),
                             ),
                           ),
                           DataCell(
@@ -166,36 +216,103 @@ class InventoryFormTransferSpContent extends StatelessWidget {
                           DataCell(
                             Text(
                               loadViewSnTransferSpModel?.kelengkapan ?? '',
-                              style: FontFamilyConstant.primaryFont.copyWith(),
+                              style: FontFamilyConstant.primaryFont.copyWith(
+                                color:
+                                    (detailTransferSpModel.transferSpDetailModel.status ==
+                                                "Pengiriman" ||
+                                            detailTransferSpModel.transferSpDetailModel.status ==
+                                                "Terima Barang") &&
+                                        loadViewSnTransferSpModel?.kelengkapan ==
+                                            loadViewSnTransferSpModel?.kelengkapanTerima
+                                    ? ColorConstant.oceanGreen
+                                    : null,
+                              ),
                             ),
                           ),
-                          if (detailTransferSpModel.transferSpDetailModel.status != "Approve") ...[
+                          if (detailTransferSpModel.transferSpDetailModel.status == "Pengiriman" ||
+                              detailTransferSpModel.transferSpDetailModel.status ==
+                                  "Terima Barang" ||
+                              detailTransferSpModel.transferSpDetailModel.status ==
+                                  "Need Approval Penerimaan" ||
+                              detailTransferSpModel.transferSpDetailModel.status == "Done") ...[
                             DataCell(
-                              IconButton(
-                                onPressed: () {
-                                  final rootContext = Navigator.of(
-                                    context,
-                                    rootNavigator: true,
-                                  ).context;
-
-                                  AlertHelper.confirmDialog(
-                                    context,
-                                    'Hapus SN',
-                                    'Apakah anda yakin akan hapus sn?',
-                                    onTap: () {
-                                      context.loaderOverlay.show();
-                                      BatalSnTransferIdDto dto = BatalSnTransferIdDto(
-                                        snTransferId: loadViewSnTransferSpModel?.snTransferId ?? 0,
-                                        detailTransferId:
-                                            loadViewSnTransferSpModel?.detailTransferId ?? 0,
-                                      );
-                                      cubit.batalSnTransferSp(dto);
-                                      Navigator.of(rootContext, rootNavigator: true).pop();
-                                    },
-                                  );
-                                },
-                                icon: Icon(Icons.delete, color: ColorConstant.redOrange),
+                              Text(
+                                loadViewSnTransferSpModel?.kelengkapanTerima ?? '',
+                                style: FontFamilyConstant.primaryFont.copyWith(
+                                  color:
+                                      (detailTransferSpModel.transferSpDetailModel.status ==
+                                                  "Pengiriman" ||
+                                              detailTransferSpModel.transferSpDetailModel.status ==
+                                                  "Terima Barang") &&
+                                          loadViewSnTransferSpModel?.kelengkapan ==
+                                              loadViewSnTransferSpModel?.kelengkapanTerima
+                                      ? ColorConstant.oceanGreen
+                                      : null,
+                                ),
                               ),
+                            ),
+                          ],
+                          if ((detailTransferSpModel.transferSpDetailModel.status != "Approve" &&
+                              detailTransferSpModel.transferSpDetailModel.status != "Done")) ...[
+                            DataCell(
+                              (detailTransferSpModel.transferSpDetailModel.status == "Proses" &&
+                                              detailTransferSpModel.transferSpDetailModel.status ==
+                                                  "Pengiriman" ||
+                                          detailTransferSpModel.transferSpDetailModel.status ==
+                                              "Terima Barang") &&
+                                      loadViewSnTransferSpModel?.kelengkapanTerima != null
+                                  ? IconButton(
+                                      onPressed: () {
+                                        final rootContext = Navigator.of(
+                                          context,
+                                          rootNavigator: true,
+                                        ).context;
+
+                                        AlertHelper.confirmDialog(
+                                          context,
+                                          detailTransferSpModel.transferSpDetailModel.status ==
+                                                      "Pengiriman" ||
+                                                  detailTransferSpModel
+                                                          .transferSpDetailModel
+                                                          .status ==
+                                                      "Terima Barang"
+                                              ? "Batal Penerimaan"
+                                              : 'Hapus SN',
+                                          detailTransferSpModel.transferSpDetailModel.status ==
+                                                      "Pengiriman" ||
+                                                  detailTransferSpModel
+                                                          .transferSpDetailModel
+                                                          .status ==
+                                                      "Terima Barang"
+                                              ? 'Apakah anda yakin akan batal penerimaan?'
+                                              : 'Apakah anda yakin akan hapus sn?',
+                                          onTap: () {
+                                            context.loaderOverlay.show();
+                                            BatalSnTransferIdDto dto = BatalSnTransferIdDto(
+                                              snTransferId:
+                                                  loadViewSnTransferSpModel?.snTransferId ?? 0,
+                                              detailTransferId:
+                                                  loadViewSnTransferSpModel?.detailTransferId ?? 0,
+                                            );
+                                            if (detailTransferSpModel
+                                                        .transferSpDetailModel
+                                                        .status ==
+                                                    "Pengiriman" ||
+                                                detailTransferSpModel
+                                                        .transferSpDetailModel
+                                                        .status ==
+                                                    "Terima Barang") {
+                                              cubit.batalSnPenerimaan(dto);
+                                            } else {
+                                              cubit.batalSnTransferSp(dto);
+                                            }
+                                            Navigator.of(rootContext, rootNavigator: true).pop();
+                                          },
+                                        );
+                                      },
+                                      icon: Icon(Icons.delete, color: ColorConstant.redOrange),
+                                    )
+                                  : Text(""),
                             ),
                           ],
                         ],
@@ -206,8 +323,8 @@ class InventoryFormTransferSpContent extends StatelessWidget {
               ],
               if (state.data.submitTransferSpModel?.produk?.jenisSn != "Ya" &&
                   state.data.viewShow &&
-                  (state.data.loadViewBarangMasuk != null &&
-                      state.data.loadViewBarangMasuk!.isNotEmpty)) ...[
+                  (state.data.loadViewTransferSp != null &&
+                      state.data.loadViewTransferSp!.isNotEmpty)) ...[
                 SizedBox(height: 10),
                 SizedBox(
                   height: 400,
@@ -220,53 +337,93 @@ class InventoryFormTransferSpContent extends StatelessWidget {
                       DataColumn(label: Text('Produk')),
                       DataColumn(label: Text('Qty')),
                       DataColumn(label: Text('Qty Input')),
-                      if (detailTransferSpModel.transferSpDetailModel.status != "Approve") ...[
+                      if (detailTransferSpModel.transferSpDetailModel.status == "Pengiriman" ||
+                          detailTransferSpModel.transferSpDetailModel.status == "Terima Barang" ||
+                          detailTransferSpModel.transferSpDetailModel.status ==
+                              "Need Approval Penerimaan" ||
+                          detailTransferSpModel.transferSpDetailModel.status == "Done") ...[
+                        DataColumn(label: Text('Qty Terima')),
+                      ],
+                      if ((detailTransferSpModel.transferSpDetailModel.status != "Approve" &&
+                          detailTransferSpModel.transferSpDetailModel.status != "Done")) ...[
                         DataColumn(label: Text('Aksi')),
                       ],
                     ],
-                    rows: List<DataRow>.generate(state.data.loadViewBarangMasuk?.length ?? 0, (
+                    rows: List<DataRow>.generate(state.data.loadViewTransferSp?.length ?? 0, (
                       index,
                     ) {
-                      var loadViewBarangMasuk = state.data.loadViewBarangMasuk![index];
+                      var loadViewTransferSp = state.data.loadViewTransferSp![index];
                       return DataRow(
                         cells: [
                           DataCell(
                             Text(
-                              loadViewBarangMasuk.kategori,
+                              loadViewTransferSp.kategori,
                               style: FontFamilyConstant.primaryFont.copyWith(),
                             ),
                           ),
                           DataCell(
                             Text(
-                              loadViewBarangMasuk.produk,
+                              loadViewTransferSp.produk,
                               style: FontFamilyConstant.primaryFont.copyWith(),
                             ),
                           ),
                           DataCell(
                             Text(
-                              loadViewBarangMasuk.qty.toString(),
+                              loadViewTransferSp.qty.toString(),
                               style: FontFamilyConstant.primaryFont.copyWith(),
                             ),
                           ),
                           DataCell(
                             Text(
-                              loadViewBarangMasuk.qtyInput.toString(),
+                              loadViewTransferSp.qtyInput.toString(),
                               style: FontFamilyConstant.primaryFont.copyWith(),
                             ),
                           ),
-                          if (detailTransferSpModel.transferSpDetailModel.status != "Approve") ...[
+                          if (detailTransferSpModel.transferSpDetailModel.status == "Pengiriman" ||
+                              detailTransferSpModel.transferSpDetailModel.status ==
+                                  "Terima Barang" ||
+                              detailTransferSpModel.transferSpDetailModel.status ==
+                                  "Need Approval Penerimaan" ||
+                              detailTransferSpModel.transferSpDetailModel.status == "Done") ...[
                             DataCell(
-                              IconButton(
-                                onPressed: () {
-                                  showEditQtyDialog(
-                                    size,
-                                    context: context,
-                                    initialQty: loadViewBarangMasuk.qtyInput ?? 0,
-                                    detailBarangMasukId: loadViewBarangMasuk.detailBarangMasukId,
-                                  );
-                                },
-                                icon: Icon(Icons.edit, color: ColorConstant.yellowSea),
+                              Text(
+                                loadViewTransferSp.qtyTerima.toString(),
+                                style: FontFamilyConstant.primaryFont.copyWith(),
                               ),
+                            ),
+                          ],
+                          if (detailTransferSpModel.transferSpDetailModel.status != "Approve" &&
+                              detailTransferSpModel.transferSpDetailModel.status != "Done") ...[
+                            DataCell(
+                              (detailTransferSpModel.transferSpDetailModel.status == "Proses" &&
+                                                  detailTransferSpModel
+                                                          .transferSpDetailModel
+                                                          .status ==
+                                                      "Pengiriman" ||
+                                              detailTransferSpModel.transferSpDetailModel.status ==
+                                                  "Terima Barang") &&
+                                          loadViewTransferSp.qtyTerima == null ||
+                                      loadViewTransferSp.qtyTerima == 0
+                                  ? IconButton(
+                                      onPressed: () {
+                                        showEditQtyDialog(
+                                          size,
+                                          context: context,
+                                          initialQty:
+                                              detailTransferSpModel.transferSpDetailModel.status ==
+                                                      "Pengiriman" ||
+                                                  detailTransferSpModel
+                                                          .transferSpDetailModel
+                                                          .status ==
+                                                      "Terima Barang"
+                                              ? loadViewTransferSp.qtyTerima ?? 0
+                                              : loadViewTransferSp.qtyInput ?? 0,
+                                          detailTransferId: loadViewTransferSp.detailTransferId,
+                                        );
+                                      },
+                                      icon: Icon(Icons.edit, color: ColorConstant.yellowSea),
+                                    )
+                                  : Text(""),
                             ),
                           ],
                         ],
@@ -352,8 +509,9 @@ class InventoryFormTransferSpContent extends StatelessWidget {
     Size size, {
     required BuildContext context,
     required int initialQty,
-    required int detailBarangMasukId,
+    required int detailTransferId,
     String title = 'Edit Quantity',
+    String title2 = 'Edit Quantity Terima',
   }) async {
     final formKey = GlobalKey<FormState>();
     final controller = TextEditingController(text: initialQty.toString());
@@ -364,7 +522,11 @@ class InventoryFormTransferSpContent extends StatelessWidget {
         return AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
           title: Text(
-            title,
+            detailTransferSpModel.transferSpDetailModel.status == "Pengiriman" ||
+                    detailTransferSpModel.transferSpDetailModel.status == "Terima Barang" ||
+                    detailTransferSpModel.transferSpDetailModel.status == "Need Approval Penerimaan"
+                ? title2
+                : title,
             style: FontFamilyConstant.primaryFont.copyWith(
               fontWeight: FontWeight.bold,
               fontSize: ScaleSize.getAdjustedFontSize(context, 18),
@@ -477,11 +639,22 @@ class InventoryFormTransferSpContent extends StatelessWidget {
                             'Apakah anda yakin akan edit qty?',
                             onTap: () {
                               context.loaderOverlay.show();
-                              EditQtyBarangMasukDto dto = EditQtyBarangMasukDto(
+                              EditQtyTransferSpDto dto = EditQtyTransferSpDto(
                                 qtyInput: newQty,
-                                detailBarangMasukId: detailBarangMasukId,
+                                detailTransferId: detailTransferId,
+                                transferId: int.parse(
+                                  detailTransferSpModel.transferSpDetailModel.transferId,
+                                ),
+                                status: detailTransferSpModel.transferSpDetailModel.status,
                               );
-                              cubit.editQtyBarangMasuk(dto);
+                              if (detailTransferSpModel.transferSpDetailModel.status ==
+                                      "Pengiriman" ||
+                                  detailTransferSpModel.transferSpDetailModel.status ==
+                                      "Terima Barang") {
+                                cubit.editQtyTerima(dto);
+                              } else {
+                                cubit.editQtyTransferSp(dto);
+                              }
                               Navigator.of(rootContext, rootNavigator: true).pop();
                               Navigator.of(context).pop(null);
                             },

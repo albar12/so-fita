@@ -608,6 +608,34 @@ class InventoryCubit extends Cubit<InventoryState> {
     );
   }
 
+  Future<void> loadViewTransferSp(int transferId) async {
+    data = data.copyWith(viewSnShow: false, successDetailtransferSp: false);
+    emit(InventoryDetailProcess(data));
+    var result = await repository.loadViewTransferSp(transferId);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          loadViewTransferSp: r.data,
+          viewSnShow: false,
+          viewShow: true,
+          successDetailtransferSp: false,
+          inputSnSuccess: false,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
   Future<void> kelengkapanTransferSpDialog(KelengkapanProdukTransferDto dto) async {
     emit(InventoryDetailProcess(data));
     var result = await repository.kelengkapanProdukTransfer(dto);
@@ -669,6 +697,445 @@ class InventoryCubit extends Cubit<InventoryState> {
       },
       (r) {
         data = data.copyWith(batalSnSuccess: true, editQtySuccess: false);
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> editQtyTransferSp(EditQtyTransferSpDto dto) async {
+    emit(InventoryProcessing(data));
+    var result = await repository.editQtyTransferSp(dto);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(editQtySuccess: true, batalSnSuccess: false);
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> loadViewSnPenerimaan(int transferId) async {
+    data = data.copyWith(viewSnShow: true, successDetailtransferSp: false);
+    emit(InventoryDetailProcess(data));
+    var result = await repository.loadViewSnPenerimaan(transferId);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          loadViewSnTransferSp: r.data,
+          viewSnShow: true,
+          viewShow: false,
+          successDetailtransferSp: false,
+          inputSnSuccess: false,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> loadViewPenerimaan(int transferId) async {
+    data = data.copyWith(viewSnShow: false, successDetailtransferSp: false);
+    emit(InventoryDetailProcess(data));
+    var result = await repository.loadViewPenerimaan(transferId);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          loadViewTransferSp: r.data,
+          viewSnShow: false,
+          viewShow: true,
+          successDetailtransferSp: false,
+          inputSnSuccess: false,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> kelengkapanProdukPenerimaan(KelengkapanProdukTransferDto dto) async {
+    emit(InventoryDetailProcess(data));
+    var result = await repository.kelengkapanProdukPenerimaan(dto);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          kelengkapanProduk: r.data,
+          kelengkapanShow: true,
+          inputSnSuccess: false,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> inputSnPenerimaan(SubmitTransferSpModel dto) async {
+    emit(InventoryProcessing(data));
+    var result = await repository.inputSnPenerimaan(dto);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          inputSnSuccess: true,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+          kelengkapanShow: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> batalSnPenerimaan(BatalSnTransferIdDto dto) async {
+    emit(InventoryProcessing(data));
+    var result = await repository.batalSnPenerimaan(dto);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(batalSnSuccess: true, editQtySuccess: false);
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> editQtyTerima(EditQtyTransferSpDto dto) async {
+    emit(InventoryProcessing(data));
+    var result = await repository.editQtyTerima(dto);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(editQtySuccess: true, batalSnSuccess: false);
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> barangKeluar(Meta metaSo, {String? search}) async {
+    emit(InventoryLoading(data));
+    var result = await repository.barangKeluar(metaSo, search);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          barangKeluars: r.data,
+          metaSo: r.meta,
+          enablePullUp: true,
+          successGetBatchs: true,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> loadBarangKeluar(Meta metaSo) async {
+    emit(InventoryLoadBatch(data));
+    var result = await repository.barangKeluar(metaSo, null);
+    result.fold(
+      (l) {
+        data = data.copyWith(failure: some(l));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) async {
+        var resultBarangKeluars = r.data;
+        final previousBarangKeluars = data.barangKeluars ?? [];
+        final newBarangKeluars = [...previousBarangKeluars, ...resultBarangKeluars];
+        data = data.copyWith(
+          barangKeluars: newBarangKeluars,
+          enablePullUp: r.meta.page! < r.meta.lastPage! ? true : false,
+          metaSo: r.meta,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> searchBarangKeluar(Meta metaSo, {String? search}) async {
+    var result = await repository.barangKeluar(metaSo, search);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          barangKeluars: r.data,
+          metaSo: r.meta,
+          enablePullUp: true,
+          successGetBatchs: true,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> detailBarangKeluar(int transferId) async {
+    emit(InventoryDetailProcess(data));
+    var result = await repository.detailBarangKeluar(transferId);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          detailBarangKeluarModel: r,
+          successDetailBarangKeluar: true,
+          viewSnShow: false,
+          viewShow: false,
+          inputSnSuccess: false,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> submitBarangKeluarInitial(DetailBarangKeluarModel detailBarangKeluarModel) async {
+    emit(InventoryLoading(data));
+    var result = await repository.submitBarangKeluarInitial(detailBarangKeluarModel);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(submitBarangKeluarModel: r);
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> submitBarangKeluarUpdate(SubmitBarangKeluarModel submitBarangKeluarModel) async {
+    emit(InventorySoUpdate(data));
+    data = data.copyWith(
+      submitBarangKeluarModel: submitBarangKeluarModel,
+      kelengkapanShow: false,
+      viewSnShow: false,
+      viewShow: false,
+      inputSnSuccess: false,
+      batalSnSuccess: false,
+      editQtySuccess: false,
+    );
+    if (!isClosed) {
+      emit(InventoryLoaded(data));
+    }
+  }
+
+  Future<void> loadViewSnBarangKeluar(int barangKeluarId) async {
+    data = data.copyWith(viewSnShow: true, successDetailBarangKeluar: false);
+    emit(InventoryDetailProcess(data));
+    var result = await repository.loadViewSnBarangKeluar(barangKeluarId);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          loadViewSnBarangKeluar: r.data,
+          viewSnShow: true,
+          viewShow: false,
+          successDetailBarangKeluar: false,
+          inputSnSuccess: false,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> kelengkapanBarangKeluarDialog(KelengkapanProdukBarangKeluarDto dto) async {
+    emit(InventoryDetailProcess(data));
+    var result = await repository.kelengkapanProdukBarangKeluar(dto);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          kelengkapanProduk: r.data,
+          kelengkapanShow: true,
+          inputSnSuccess: false,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> inputSnBarangKeluar(SubmitBarangKeluarModel dto) async {
+    emit(InventoryProcessing(data));
+    var result = await repository.inputSnBarangKeluar(dto);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          inputSnSuccess: true,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+          kelengkapanShow: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> batalSnBarangKeluar(BatalSnBarangKeluarDto dto) async {
+    emit(InventoryProcessing(data));
+    var result = await repository.batalSnBarangKeluar(dto);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(batalSnSuccess: true, editQtySuccess: false);
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> loadViewBarangKeluar(int barangKeluarId) async {
+    emit(InventoryDetailProcess(data));
+    var result = await repository.loadViewBarangKeluar(barangKeluarId);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(
+          loadViewBarangKeluar: r.data,
+          viewShow: true,
+          viewSnShow: false,
+          successDetailBarangMasuk: false,
+          inputSnSuccess: false,
+          batalSnSuccess: false,
+          editQtySuccess: false,
+        );
+        if (!isClosed) {
+          emit(InventoryLoaded(data));
+        }
+      },
+    );
+  }
+
+  Future<void> editQtyBarangKeluar(EditQtyBarangKeluarDto dto) async {
+    emit(InventoryProcessing(data));
+    var result = await repository.editQtyBarangKeluar(dto);
+    result.fold(
+      (r) {
+        data = data.copyWith(failure: some(r));
+        if (!isClosed) {
+          emit(InventoryFailure(data));
+        }
+      },
+      (r) {
+        data = data.copyWith(editQtySuccess: true, batalSnSuccess: false);
         if (!isClosed) {
           emit(InventoryLoaded(data));
         }

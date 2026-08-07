@@ -40,9 +40,47 @@ abstract class InventoryRepository {
   Future<Either<BaseResponseFailure, LoadViewSnTransferSpModelWithMeta>> loadViewSnTransferSp(
     int transferId,
   );
+  Future<Either<BaseResponseFailure, LoadViewTransferSpModelWithMeta>> loadViewTransferSp(
+    int transferId,
+  );
   Future<Either<BaseResponseFailure, KelengkapanProdukModelWithMeta>> kelengkapanProdukTransfer(
     KelengkapanProdukTransferDto dto,
   );
   Future<Either<BaseResponseFailure, Meta>> inputSnTransferSP(SubmitTransferSpModel data);
   Future<Either<BaseResponseFailure, Meta>> batalSnTransferSp(BatalSnTransferIdDto dto);
+  Future<Either<BaseResponseFailure, Meta>> editQtyTransferSp(EditQtyTransferSpDto dto);
+  Future<Either<BaseResponseFailure, LoadViewSnTransferSpModelWithMeta>> loadViewSnPenerimaan(
+    int transferId,
+  );
+  Future<Either<BaseResponseFailure, LoadViewTransferSpModelWithMeta>> loadViewPenerimaan(
+    int transferId,
+  );
+  Future<Either<BaseResponseFailure, KelengkapanProdukModelWithMeta>> kelengkapanProdukPenerimaan(
+    KelengkapanProdukTransferDto dto,
+  );
+  Future<Either<BaseResponseFailure, Meta>> inputSnPenerimaan(SubmitTransferSpModel data);
+  Future<Either<BaseResponseFailure, Meta>> batalSnPenerimaan(BatalSnTransferIdDto dto);
+  Future<Either<BaseResponseFailure, Meta>> editQtyTerima(EditQtyTransferSpDto dto);
+  Future<Either<BaseResponseFailure, BarangKeluarModelWithMeta>> barangKeluar(
+    Meta metaSo,
+    String? search,
+  );
+  Future<Either<BaseResponseFailure, DetailBarangKeluarModel>> detailBarangKeluar(
+    int barangKeluarId,
+  );
+  Future<Either<BaseResponseFailure, SubmitBarangKeluarModel>> submitBarangKeluarInitial(
+    DetailBarangKeluarModel detailBarangKeluarModel,
+  );
+  Future<Either<BaseResponseFailure, LoadViewSnBarangKeluarModelWithMeta>> loadViewSnBarangKeluar(
+    int barangKeluarId,
+  );
+  Future<Either<BaseResponseFailure, KelengkapanProdukModelWithMeta>> kelengkapanProdukBarangKeluar(
+    KelengkapanProdukBarangKeluarDto dto,
+  );
+  Future<Either<BaseResponseFailure, Meta>> inputSnBarangKeluar(SubmitBarangKeluarModel data);
+  Future<Either<BaseResponseFailure, Meta>> batalSnBarangKeluar(BatalSnBarangKeluarDto dto);
+  Future<Either<BaseResponseFailure, LoadViewBarangKeluarModelWithMeta>> loadViewBarangKeluar(
+    int barangKeluarId,
+  );
+  Future<Either<BaseResponseFailure, Meta>> editQtyBarangKeluar(EditQtyBarangKeluarDto dto);
 }

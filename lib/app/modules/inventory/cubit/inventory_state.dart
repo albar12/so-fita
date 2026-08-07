@@ -22,6 +22,7 @@ class InventoryStateData extends Equatable {
   final bool successSubmitSo;
   final bool successDetailBarangMasuk;
   final bool successDetailtransferSp;
+  final bool successDetailBarangKeluar;
   final bool kelengkapanShow;
   final bool inputSnSuccess;
   final bool viewSnShow;
@@ -52,6 +53,8 @@ class InventoryStateData extends Equatable {
   final SubmitBarangMasukModel? submitBarangMasukModel;
   final DetailTransferSpModel? detailTransferSpModel;
   final SubmitTransferSpModel? submitTransferSpModel;
+  final DetailBarangKeluarModel? detailBarangKeluarModel;
+  final SubmitBarangKeluarModel? submitBarangKeluarModel;
   final List<PeriferalStokModel>? dataPeriferalStok;
   final List<ReturTypeModel>? dataReturType;
   final List<ProductModel>? product;
@@ -76,6 +79,10 @@ class InventoryStateData extends Equatable {
   final List<LoadViewBarangMasukModel>? loadViewBarangMasuk;
   final List<TransferSpModel>? transferSp;
   final List<LoadViewSnTransferSpModel>? loadViewSnTransferSp;
+  final List<LoadViewTransferSpModel>? loadViewTransferSp;
+  final List<BarangKeluarModel>? barangKeluars;
+  final List<LoadViewSnBarangKeluarModel>? loadViewSnBarangKeluar;
+  final List<LoadViewBarangKeluarModel>? loadViewBarangKeluar;
   final String? latitude;
   final String? longitude;
 
@@ -101,6 +108,7 @@ class InventoryStateData extends Equatable {
     this.successSubmitSo = false,
     this.successDetailBarangMasuk = false,
     this.successDetailtransferSp = false,
+    this.successDetailBarangKeluar = false,
     this.kelengkapanShow = false,
     this.inputSnSuccess = false,
     this.viewSnShow = false,
@@ -131,6 +139,8 @@ class InventoryStateData extends Equatable {
     this.submitBarangMasukModel,
     this.detailTransferSpModel,
     this.submitTransferSpModel,
+    this.detailBarangKeluarModel,
+    this.submitBarangKeluarModel,
     this.dataPeriferalStok,
     this.dataReturType,
     this.product,
@@ -155,6 +165,10 @@ class InventoryStateData extends Equatable {
     this.loadViewBarangMasuk,
     this.transferSp,
     this.loadViewSnTransferSp,
+    this.loadViewTransferSp,
+    this.barangKeluars,
+    this.loadViewSnBarangKeluar,
+    this.loadViewBarangKeluar,
     this.latitude,
     this.longitude,
   });
@@ -181,6 +195,7 @@ class InventoryStateData extends Equatable {
     successSubmitSo,
     successDetailBarangMasuk,
     successDetailtransferSp,
+    successDetailBarangKeluar,
     kelengkapanShow,
     inputSnSuccess,
     viewSnShow,
@@ -211,6 +226,8 @@ class InventoryStateData extends Equatable {
     submitBarangMasukModel,
     detailTransferSpModel,
     submitTransferSpModel,
+    detailBarangKeluarModel,
+    submitBarangKeluarModel,
     dataPeriferalStok,
     dataReturType,
     product,
@@ -235,6 +252,10 @@ class InventoryStateData extends Equatable {
     loadViewBarangMasuk,
     transferSp,
     loadViewSnTransferSp,
+    loadViewTransferSp,
+    barangKeluars,
+    loadViewSnBarangKeluar,
+    loadViewBarangKeluar,
     latitude,
     longitude,
   ];
@@ -261,6 +282,7 @@ class InventoryStateData extends Equatable {
     bool? successSubmitSo,
     bool? successDetailBarangMasuk,
     bool? successDetailtransferSp,
+    bool? successDetailBarangKeluar,
     bool? kelengkapanShow,
     bool? inputSnSuccess,
     bool? viewSnShow,
@@ -291,6 +313,8 @@ class InventoryStateData extends Equatable {
     SubmitBarangMasukModel? submitBarangMasukModel,
     DetailTransferSpModel? detailTransferSpModel,
     SubmitTransferSpModel? submitTransferSpModel,
+    DetailBarangKeluarModel? detailBarangKeluarModel,
+    SubmitBarangKeluarModel? submitBarangKeluarModel,
     List<PeriferalStokModel>? dataPeriferalStok,
     List<ReturTypeModel>? dataReturType,
     List<ProductModel>? product,
@@ -315,6 +339,10 @@ class InventoryStateData extends Equatable {
     List<LoadViewBarangMasukModel>? loadViewBarangMasuk,
     List<TransferSpModel>? transferSp,
     List<LoadViewSnTransferSpModel>? loadViewSnTransferSp,
+    List<LoadViewTransferSpModel>? loadViewTransferSp,
+    List<BarangKeluarModel>? barangKeluars,
+    List<LoadViewSnBarangKeluarModel>? loadViewSnBarangKeluar,
+    List<LoadViewBarangKeluarModel>? loadViewBarangKeluar,
     String? latitude,
     String? longitude,
   }) {
@@ -339,6 +367,7 @@ class InventoryStateData extends Equatable {
       successSubmitSo: successSubmitSo ?? this.successSubmitSo,
       successDetailBarangMasuk: successDetailBarangMasuk ?? this.successDetailBarangMasuk,
       successDetailtransferSp: successDetailtransferSp ?? this.successDetailtransferSp,
+      successDetailBarangKeluar: successDetailBarangKeluar ?? this.successDetailBarangKeluar,
       kelengkapanShow: kelengkapanShow ?? this.kelengkapanShow,
       inputSnSuccess: inputSnSuccess ?? this.inputSnSuccess,
       viewSnShow: viewSnShow ?? this.viewSnShow,
@@ -370,6 +399,8 @@ class InventoryStateData extends Equatable {
       submitBarangMasukModel: submitBarangMasukModel ?? this.submitBarangMasukModel,
       detailTransferSpModel: detailTransferSpModel ?? this.detailTransferSpModel,
       submitTransferSpModel: submitTransferSpModel ?? this.submitTransferSpModel,
+      detailBarangKeluarModel: detailBarangKeluarModel ?? this.detailBarangKeluarModel,
+      submitBarangKeluarModel: submitBarangKeluarModel ?? this.submitBarangKeluarModel,
       dataPeriferalStok: dataPeriferalStok ?? this.dataPeriferalStok,
       dataReturType: dataReturType ?? this.dataReturType,
       product: product ?? this.product,
@@ -394,6 +425,10 @@ class InventoryStateData extends Equatable {
       loadViewBarangMasuk: loadViewBarangMasuk ?? this.loadViewBarangMasuk,
       transferSp: transferSp ?? this.transferSp,
       loadViewSnTransferSp: loadViewSnTransferSp ?? this.loadViewSnTransferSp,
+      loadViewTransferSp: loadViewTransferSp ?? this.loadViewTransferSp,
+      barangKeluars: barangKeluars ?? this.barangKeluars,
+      loadViewSnBarangKeluar: loadViewSnBarangKeluar ?? this.loadViewSnBarangKeluar,
+      loadViewBarangKeluar: loadViewBarangKeluar ?? this.loadViewBarangKeluar,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
     );

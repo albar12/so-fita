@@ -10,6 +10,7 @@ class SubmitTransferSpModel {
   late String? serialNumber;
   late String? kelengkapan;
   late int? qty;
+  late String? status;
 
   SubmitTransferSpModel({
     required this.transferId,
@@ -21,6 +22,7 @@ class SubmitTransferSpModel {
     this.serialNumber,
     this.kelengkapan,
     this.qty,
+    this.status,
   });
 
   Map<String, dynamic> toJson() {
@@ -33,6 +35,7 @@ class SubmitTransferSpModel {
       "produk_id": produk?.id,
       "sn": serialNumber,
       "kelengkapan": kelengkapan,
+      "status": status,
     };
   }
 }

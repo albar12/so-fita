@@ -8,6 +8,7 @@ class LoadViewSnTransferSpModel {
   final int produkId;
   final String produk;
   final String? kelengkapan;
+  final String? kelengkapanTerima;
 
   LoadViewSnTransferSpModel({
     required this.detailTransferId,
@@ -17,6 +18,7 @@ class LoadViewSnTransferSpModel {
     required this.produkId,
     required this.produk,
     this.kelengkapan,
+    this.kelengkapanTerima,
   });
 
   factory LoadViewSnTransferSpModel.fromJson(Map<String, dynamic> json) {
@@ -28,6 +30,7 @@ class LoadViewSnTransferSpModel {
       produkId: json['produk_id'],
       produk: json['produk'],
       kelengkapan: json['kelengkapan'],
+      kelengkapanTerima: json['kelengkapan_terima'],
     );
   }
 }
